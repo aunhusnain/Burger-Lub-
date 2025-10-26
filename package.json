@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "restaurant-manager",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Burger Lub POS - A complete restaurant point of sale system",
+  "author": "Mindspire",
+  "type": "module",
+  "main": "main.js",
+  "productName": "Burger Lub POS",
+  "scripts": {
+    "dev": "node dev-start.js",
+    "dev:vite": "vite",
+    "dev:electron": "wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "electron .",
+    "gen-key": "node gen-key.js --name 'Burger Lub Customer' --days 365 --bind",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3",
+    "vite": "^5.4.0",
+    "wait-on": "^9.0.1"
+  },
+  "dependencies": {
+    "node-machine-id": "^1.1.12",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.26.2"
+  },
+  "build": {
+    "appId": "com.burgerlub.pos",
+    "productName": "Burger Lub POS",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.cjs",
+      "renderer/**",
+      "license.js",
+      "gen-key.js",
+      "assets/**",
+      "dist/**"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.ico"
+    }
+  }
+}
